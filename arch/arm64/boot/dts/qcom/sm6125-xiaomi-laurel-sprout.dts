@@ -364,6 +364,10 @@
 	};
 };
 
+&pm6125_rtc {
+	status = "okay";
+};
+
 &pmi632_typec {
 	status = "okay";
 
