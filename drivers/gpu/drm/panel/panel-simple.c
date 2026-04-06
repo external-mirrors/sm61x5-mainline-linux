@@ -5834,6 +5834,37 @@ static const struct panel_desc_dsi osd101t2045_53ts = {
 	.lanes = 4,
 };
 
+static const struct drm_display_mode nt36672a_tianma_mode = {
+        .clock = (1080 + 90 + 2 + 120) * (2340 + 10 + 3 + 8) * 60 / 1000,
+        .hdisplay = 1080,
+        .hsync_start = 1080 + 90,
+        .hsync_end = 1080 + 90 + 2,
+        .htotal = 1080 + 90 + 2 + 120,
+        .vdisplay = 2340,
+        .vsync_start = 2340 + 10,
+        .vsync_end = 2340 + 10 + 3,
+        .vtotal = 2340 + 10 + 3 + 8,
+        .width_mm = 67,
+        .height_mm = 145,
+        .type = DRM_MODE_TYPE_DRIVER,
+};
+
+static const struct panel_desc_dsi nt36672a_tianma = {
+        .desc = {
+                .modes = &nt36672a_tianma_mode,
+                .num_modes = 1,
+                .bpc = 8,
+                .size = {
+                        .width = 67,
+                        .height = 145,
+                },
+                .connector_type = DRM_MODE_CONNECTOR_DSI,
+        },
+        .flags = MIPI_DSI_MODE_VIDEO | MIPI_DSI_CLOCK_NON_CONTINUOUS,
+        .format = MIPI_DSI_FMT_RGB888,
+        .lanes = 4,
+};
+
 static const struct of_device_id dsi_of_match[] = {
 	{
 		.compatible = "auo,b080uan01",
@@ -5853,7 +5884,10 @@ static const struct of_device_id dsi_of_match[] = {
 	}, {
 		.compatible = "osddisplays,osd101t2045-53ts",
 		.data = &osd101t2045_53ts
-	}, {
+	},  {
+		.compatible = "mdss,nt36672a-tianma",
+		.data = &nt36672a_tianma
+	},{
 		/* sentinel */
 	}
 };

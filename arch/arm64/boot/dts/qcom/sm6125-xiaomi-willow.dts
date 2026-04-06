@@ -12,4 +12,76 @@
 
 };
 
+&adreno_smmu {
+	status = "okay";
+};
+
+&dispcc {
+	status = "okay";
+};
+
+&gmu_wrapper {
+	status = "okay";
+};
+
+&gpu {
+	status = "okay";
+
+	zap-shader {
+		firmware-name = "qcom/sm6125/xiaomi/willow/a610_zap.mbn";
+	};
+};
+
+&gpucc {
+	status = "okay";
+};
+
+&mdss {
+	status = "okay";
+};
+
+&mdss_dsi0 {
+	status = "okay";
+	vdda-supply = <&vreg_l18a>;
+
+        panel@0 {
+                compatible = "mdss,nt36672a-tianma";
+                reg = <0>;
+
+                reset-gpios = <&tlmm 90 GPIO_ACTIVE_LOW>;
+                pinctrl-0 = <&panel_default_state>;
+                pinctrl-names = "default";
+
+                port {
+                        panel_in: endpoint {
+                                remote-endpoint = <&mdss_dsi0_out>;
+                        };
+                };
+        };
+};
+
+&mdss_dsi0_out {
+        data-lanes = <0 1 2 3>;
+        remote-endpoint = <&panel_in>;
+};
+
+&mdss_dsi0_phy {
+	status = "okay";
+};
+
+&tlmm {
+	panel_te_state: panel-te-state {
+		pins = "gpio89";
+		function = "mdp_vsync";
+		drive-strength = <2>;
+		bias-pull-down;
+	};
+
+	panel_default_state: panel-default-state {
+		pins = "gpio90";
+		function = "gpio";
+		drive-strength = <8>;
+		bias-disable;
+	};
+};
 /* Difference from Redmi Note 8 it have NFC */
