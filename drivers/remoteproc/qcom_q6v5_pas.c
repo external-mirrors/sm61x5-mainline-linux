@@ -1690,6 +1690,22 @@ static const struct qcom_pas_data shikra_mpss_resource = {
 	.ssctl_id = 0x12,
 };
 
+static const struct qcom_pas_data sm6115_mpss_resource = {
+	.crash_reason_smem = 421,
+	.firmware_name = "modem.mdt",
+	.pas_id = 4,
+	.minidump_id = 3,
+	.auto_boot = false,
+	.proxy_pd_names = (char*[]){
+		"cx",
+		NULL
+	},
+	.load_state = "modem",
+	.ssr_name = "mpss",
+	.sysmon_name = "modem",
+	.ssctl_id = 0x12,
+};
+
 static const struct qcom_pas_data sm8650_cdsp_resource = {
 	.crash_reason_smem = 601,
 	.firmware_name = "cdsp.mdt",
@@ -1877,7 +1893,7 @@ static const struct of_device_id qcom_pas_of_match[] = {
 	{ .compatible = "qcom,shikra-mpss-pas", .data = &shikra_mpss_resource },
 	{ .compatible = "qcom,sm6115-adsp-pas", .data = &adsp_resource_init },
 	{ .compatible = "qcom,sm6115-cdsp-pas", .data = &cdsp_resource_init },
-	{ .compatible = "qcom,sm6115-mpss-pas", .data = &sc8180x_mpss_resource },
+	{ .compatible = "qcom,sm6115-mpss-pas", .data = &sm6115_mpss_resource },
 	{ .compatible = "qcom,sm6350-adsp-pas", .data = &sm6350_adsp_resource },
 	{ .compatible = "qcom,sm6350-cdsp-pas", .data = &sm6350_cdsp_resource },
 	{ .compatible = "qcom,sm6350-mpss-pas", .data = &mpss_resource_init },
