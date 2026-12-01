@@ -361,11 +361,6 @@
 			reg = <0x0 0xf3400000 0x0 0x800000>;
 			no-map;
 		};
-
-		qseecom_ta_mem: memory@13fc00000 {
-			reg = <0x1 0x3fc00000 0x0 0x400000>;
-			no-map;
-		};
 	};
 
 	smem: smem {
